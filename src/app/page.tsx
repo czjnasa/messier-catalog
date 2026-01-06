@@ -28,10 +28,6 @@ const seasonMap: Record<string, string> = {
   Summer: "夏季",
   Autumn: "秋季",
   Winter: "冬季",
-  "春季": "春季",
-  "夏季": "夏季",
-  "秋季": "秋季",
-  "冬季": "冬季",
 };
 
 export default function Home() {
@@ -50,9 +46,15 @@ export default function Home() {
         obj.ngc.toLowerCase().includes(searchTerm.toLowerCase()) ||
         `m${obj.id}`.includes(searchTerm.toLowerCase());
 
-      const matchesType = selectedType === "" || obj.type === selectedType;
+      const matchesType =
+        selectedType === "" ||
+        obj.type === selectedType ||
+        obj.type === typeMap[selectedType] ||
+        (selectedType === "Nebula" && obj.type.includes("星云")) ||
+        (selectedType === "Galaxy" && obj.type.includes("星系")) ||
+        (selectedType === "Cluster" && obj.type.includes("星团"));
 
-      const matchesSeason = selectedSeason === "" || obj.season === selectedSeason;
+      const matchesSeason = selectedSeason === "" || obj.season === seasonMap[selectedSeason] || obj.season === selectedSeason;
 
       let matchesDifficulty = true;
       if (selectedDifficulty === "1") {
@@ -104,11 +106,11 @@ export default function Home() {
                 <option value="Nebula">星云</option>
                 <option value="Galaxy">星系</option>
                 <option value="Cluster">星团</option>
-                <option value="Globular Cluster">球状星团</option>
-                <option value="Open Cluster">疏散星团</option>
-                <option value="Planetary Nebula">行星状星云</option>
-                <option value="Diffuse Nebula">弥漫星云</option>
-                <option value="Supernova Remnant">超新星遗迹</option>
+                <option value="球状星团">球状星团</option>
+                <option value="疏散星团">疏散星团</option>
+                <option value="行星状星云">行星状星云</option>
+                <option value="弥漫星云">弥漫星云</option>
+                <option value="超新星遗迹">超新星遗迹</option>
                 <option value="Spiral Galaxy">旋涡星系</option>
                 <option value="Elliptical Galaxy">椭圆星系</option>
                 <option value="Lenticular (S0) Galaxy">透镜星系</option>
