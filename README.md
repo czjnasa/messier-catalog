@@ -1,131 +1,131 @@
 # Messier Catalog
 
-A comprehensive web application showcasing all 110 Messier objects, cataloged by Charles Messier. Built with Next.js 16, TypeScript, and Tailwind CSS.
+一个展示 Charles Messier 编录的全部 110 个梅西叶天体的综合性 Web 应用。基于 Next.js 16、TypeScript 和 Tailwind CSS 构建。
 
-## Features
+## 功能特性
 
-- **Interactive Gallery**: Browse all Messier objects in a beautiful grid layout
-- **Real-time Search**: Search by name, type, constellation, or NGC number
-- **Advanced Filtering**: Filter by object type, season, and difficulty level
-- **Detailed Information**: Each object page includes:
-  - High-resolution images from NASA (APOD)
-  - Astronomical data (RA, Dec, magnitude, distance, size)
-  - Observation guide and difficulty rating
-  - Historical discovery information
-- **Observation Guide**: Tips for beginners and best observation seasons
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Dark Mode**: Built-in dark mode support
+- **交互式画廊**：以精美的网格布局浏览所有梅西叶天体
+- **实时搜索**：按名称、类型、星座或 NGC 编号搜索
+- **高级过滤**：按天体类型、观测季节和难度等级筛选
+- **详细信息**：每个天体页面包含：
+  - 来自 NASA (APOD) 的高分辨率图像
+  - 天文数据（赤经、赤纬、星等、距离、视大小）
+  - 观测指南和难度评级
+  - 历史发现信息
+- **观测指南**：适合初学者的提示和最佳观测季节
+- **响应式设计**：在桌面、平板和移动设备上完美运行
+- **深色模式**：内置深色模式支持
 
-## Getting Started
+## 快速开始
 
-### Prerequisites
+### 前置要求
 
-- Node.js 18 or higher
-- npm, yarn, pnpm, or bun
+- Node.js 18 或更高版本
+- npm、yarn、pnpm 或 bun
 
-### Installation
+### 安装
 
 ```bash
 npm install
 ```
 
-### Development Server
+### 开发服务器
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看效果。
 
-## Building for Production
+## 生产环境构建
 
 ```bash
 npm run build
 npm start
 ```
 
-## Deployment on Vercel
+## 部署到 Vercel
 
-This project is configured for easy deployment on Vercel:
+本项目已配置为可轻松部署到 Vercel：
 
-1. Push your code to GitHub
-2. Go to [Vercel](https://vercel.com/new)
-3. Import your repository
-4. Vercel will automatically detect the Next.js configuration
-5. Click "Deploy"
+1. 将代码推送到 GitHub
+2. 访问 [Vercel](https://vercel.com/new)
+3. 导入您的仓库
+4. Vercel 将自动检测 Next.js 配置
+5. 点击 "Deploy"
 
-Or deploy using the Vercel CLI:
+或使用 Vercel CLI 部署：
 
 ```bash
 npm install -g vercel
 vercel
 ```
 
-## Project Structure
+## 项目结构
 
 ```
 messier-catalog/
 ├── src/
 │   ├── app/
-│   │   ├── objects/[id]/    # Dynamic routes for individual objects
-│   │   ├── layout.tsx       # Root layout
-│   │   └── page.tsx        # Home page with gallery
+│   │   ├── objects/[id]/    # 单个天体的动态路由
+│   │   ├── layout.tsx       # 根布局
+│   │   └── page.tsx        # 首页（画廊）
 │   ├── data/
-│   │   └── messier-objects.ts  # Messier object data
+│   │   └── messier-objects.ts  # 梅西叶天体数据
 │   └── types/
-│       └── messier.ts       # TypeScript type definitions
-├── public/                 # Static assets
+│       └── messier.ts       # TypeScript 类型定义
+├── public/                 # 静态资源
 ├── package.json
 └── tsconfig.json
 ```
 
-## Adding More Objects
+## 添加更多天体
 
-To add more Messier objects, edit `src/data/messier-objects.ts`. Each object should include:
+如需添加更多梅西叶天体，请编辑 `src/data/messier-objects.ts`。每个天体应包含：
 
 ```typescript
 {
-  id: number,              // Messier number (1-110)
-  ngc: string,             // NGC designation
-  name: string,            // Common name
-  type: MessierType,       // Object type
+  id: number,              // 梅西叶编号 (1-110)
+  ngc: string,             // NGC 编号
+  name: string,            // 通用名称
+  type: MessierType,       // 天体类型
   constellation: Constellation,
-  rightAscension: string,   // RA coordinates
-  declination: string,      // Dec coordinates
-  magnitude: number,        // Apparent magnitude
-  distance: string,        // Distance from Earth
-  size: string,           // Angular size
-  season: Season,          // Best observation season
+  rightAscension: string,   // 赤经坐标
+  declination: string,      // 赤纬坐标
+  magnitude: number,        // 视星等
+  distance: string,        // 与地球的距离
+  size: string,           // 视大小（角大小）
+  season: Season,          // 最佳观测季节
   discoveryYear: number | string,
   description: string,
   bestObservationConditions: string,
-  difficulty: number,      // 1-10 scale
-  imageUrl?: string        // NASA APOD image URL
+  difficulty: number,      // 1-10 级难度
+  imageUrl?: string        // NASA APOD 图像 URL
 }
 ```
 
-## Image Sources
+## 图像来源
 
-Images are sourced from NASA's Astronomy Picture of the Day (APOD) archive. All images are in the public domain and may be used freely.
+图像来源于 NASA 的天文每日一图 (APOD) 档案库。所有图像均为公共领域，可自由使用。
 
-## Technologies
+## 技术栈
 
-- **Next.js 16**: React framework with App Router
-- **TypeScript**: Type-safe development
-- **Tailwind CSS 4**: Utility-first CSS framework
-- **React 19**: Latest React features
+- **Next.js 16**：采用 App Router 的 React 框架
+- **TypeScript**：类型安全开发
+- **Tailwind CSS 4**：实用优先的 CSS 框架
+- **React 19**：最新的 React 特性
 
-## Browser Support
+## 浏览器支持
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+- Chrome（最新版本）
+- Firefox（最新版本）
+- Safari（最新版本）
+- Edge（最新版本）
 
-## License
+## 许可证
 
-This project is open source and available under the MIT License.
+本项目是开源项目，采用 MIT 许可证。
 
-## Contributing
+## 贡献
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+欢迎贡献！请随时提交 Pull Request。
